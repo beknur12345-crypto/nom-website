@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArticleCard } from '@/components/Articles/ArticleCard';
 import styles from '@/components/Articles/Articles.module.css';
 import { Footer } from '@/components/Footer/Footer';
+import { Banner } from '@/components/Banner/Banner';
 import { Header } from '@/components/Header/Header';
 import { site } from '@/content/site';
 import { getPublishedArticles } from '@/lib/articles';
@@ -20,6 +21,7 @@ export default async function ArticlesPage() {
   const list = await getPublishedArticles();
   return (
     <>
+      <Banner home={false} />
       <Header links={navLinks({ hasArticles: list.length > 0, home: false })} home={false} orderCta={false} />
       <main id="main" className={styles.page}>
         <Link className={styles.back} href="/">

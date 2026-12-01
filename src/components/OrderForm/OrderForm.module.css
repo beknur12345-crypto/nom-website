@@ -15,6 +15,48 @@
 .intro h2 {
   font-size: 70px;
 }
+/* Price card on the red panel: cream card, dark text, so the price is the first thing seen. */
+.priceTag {
+  margin-top: 28px;
+  max-width: 400px;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 18px 20px;
+  box-shadow: 6px 6px 0 var(--deep);
+}
+.priceMain {
+  display: grid;
+  gap: 2px;
+}
+.priceMain span {
+  font: 600 14px var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.7;
+}
+.priceMain b {
+  font: 700 clamp(32px, 4vw, 40px) / 1.05 var(--font-display);
+  color: var(--red);
+}
+.priceBulk {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--ink);
+  font-size: 16px;
+  line-height: 1.45;
+}
+.priceBulk b {
+  font-weight: 700;
+  white-space: nowrap;
+}
+.priceFree {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.priceFree::before {
+  content: '✓ ';
+}
 .printNote {
   margin-top: 24px;
   max-width: 400px;
@@ -261,6 +303,22 @@
   font-weight: 700;
   font-size: 15px;
   color: var(--danger);
+}
+.bulkNote {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.bulkNote[data-active] {
+  display: inline-block;
+  padding: 4px 10px;
+  background: var(--navy);
+  color: var(--paper);
+}
+.summary .saving {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy);
 }
 
 /* Share prompt under the order confirmation. */

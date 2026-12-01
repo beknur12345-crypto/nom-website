@@ -1,6 +1,7 @@
 import { About } from '@/components/About/About';
 import { Articles } from '@/components/Articles/Articles';
 import { Audience } from '@/components/Audience/Audience';
+import { Banner } from '@/components/Banner/Banner';
 import { Author } from '@/components/Author/Author';
 import { ContactSection } from '@/components/ContactForm/ContactSection';
 import { Footer } from '@/components/Footer/Footer';
@@ -27,6 +28,7 @@ export default async function Home() {
       <a className="skip-link" href="#main">
         Үндсэн агуулга руу очих
       </a>
+      <Banner />
       <Header links={links} />
       <main id="main">
         <Hero />

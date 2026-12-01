@@ -73,7 +73,7 @@ export async function submitOrder(formData: FormData): Promise<FormResult> {
         address: order.address,
         quantity: totals.quantity,
         payMethod: order.pay,
-        unitPrice: site.pricing.unitPrice,
+        unitPrice: totals.unitPrice,
         delivery: totals.delivery,
         total: totals.total,
       })

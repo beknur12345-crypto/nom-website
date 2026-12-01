@@ -1,0 +1,50 @@
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 16px;
+  min-height: 44px;
+  padding: 8px var(--pad-x);
+  background: var(--cream);
+  color: var(--ink);
+  text-decoration: none;
+  text-align: center;
+  border-bottom: 2px solid var(--deep);
+}
+.text {
+  font: 700 clamp(14px, 1.6vw, 17px) / 1.2 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.text::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--red);
+  vertical-align: 0.1em;
+  animation: pulse 1.8s ease-in-out infinite;
+}
+.cta {
+  font: 600 14px var(--font-body);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.banner:hover .cta,
+.banner:focus-visible .cta {
+  color: var(--red);
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .text::before {
+    animation: none;
+  }
+}

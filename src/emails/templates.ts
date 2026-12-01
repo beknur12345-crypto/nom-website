@@ -32,8 +32,9 @@ export function orderEmail(order: OrderInput, totals: Totals, reference: string)
     ['Хаяг', `${order.city}, ${order.district}, ${order.address}`],
     ['Тоо ширхэг', String(totals.quantity)],
     ['Төлбөр', PAY_LABELS[order.pay]],
+    ['Нэг номын үнэ', `${formatMNT(totals.unitPrice)}${totals.bulk ? ' (бөөний үнэ)' : ''}`],
     ['Номын үнэ', formatMNT(totals.books)],
-    ['Хүргэлт', formatMNT(totals.delivery)],
+    ['Хүргэлт', totals.delivery > 0 ? formatMNT(totals.delivery) : 'Үнэгүй'],
     ['Нийт', formatMNT(totals.total)],
     [`Урьдчилгаа (${site.pricing.depositPercent}%)`, formatMNT(totals.deposit)],
     ['Хүргэлтээр төлөх', formatMNT(totals.balance)],
@@ -56,7 +57,7 @@ export function orderTelegram(order: OrderInput, totals: Totals, reference: stri
   ];
   if (totals.total > 0) {
     lines.push(
-      `💰 <b>${formatMNT(totals.total)}</b>`,
+      `💰 <b>${formatMNT(totals.total)}</b> (${totals.quantity} × ${formatMNT(totals.unitPrice)}${totals.bulk ? ', бөөний үнэ' : ''})`,
       `💳 Урьдчилгаа ${site.pricing.depositPercent}%: <b>${formatMNT(totals.deposit)}</b> · Хүргэлтээр: ${formatMNT(totals.balance)}`,
     );
   }

@@ -35,7 +35,11 @@ export const site = {
     'Зохиогчийн эрхийг зөрчсөн, энэ гарын авлагыг хувилж олшруулсан талаарх мэдээллийг 1 сая төгрөгөөр үнэлэн худалдаж авна. Нууцлалыг чанд хадгална.',
 
   pricing: {
-    unitPrice: 0, // e.g. 45000
+    /** Price of one book in tugrik. */
+    unitPrice: 550000,
+    /** Bulk price: from `minQty` books, every book costs `unitPrice`. */
+    bulk: { minQty: 6, unitPrice: 500000 },
+    /** Delivery is free. */
     delivery: 0,
     /** Share of the total paid by bank transfer when ordering; the rest is paid on delivery. */
     depositPercent: 30,

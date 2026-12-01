@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import styles from '@/components/Articles/ArticlePage.module.css';
 import { Footer } from '@/components/Footer/Footer';
+import { Banner } from '@/components/Banner/Banner';
 import { Header } from '@/components/Header/Header';
 import { Share } from '@/components/Share/Share';
 import { site } from '@/content/site';
@@ -43,6 +44,7 @@ export default async function ArticlePage({ params }: PageProps<'/niitlel/[slug]
 
   return (
     <>
+      <Banner home={false} />
       <Header links={navLinks({ hasArticles: true, home: false })} home={false} orderCta={false} />
       <main id="main" className={styles.page}>
         <article className={styles.article}>

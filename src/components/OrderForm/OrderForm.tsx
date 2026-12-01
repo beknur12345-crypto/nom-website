@@ -29,6 +29,10 @@ export function OrderForm({ stock }: { stock: number | null }) {
   const priced = isPriceSet();
   const { bank } = site.payment;
   const pct = site.pricing.depositPercent;
+  const bulk = site.pricing.bulk;
+  /** Books still to add before the bulk price applies (0 once it does). */
+  const toBulk = Math.max(0, bulk.minQty - totals.quantity);
+  const saved = (site.pricing.unitPrice - totals.unitPrice) * totals.quantity;
 
   const done = result.status === 'success';
   useEffect(() => {
@@ -112,6 +116,15 @@ export function OrderForm({ stock }: { stock: number | null }) {
             </button>
           </div>
           <input type="hidden" name="quantity" value={qty} />
+          {priced && (
+            <p className={styles.bulkNote} data-active={totals.bulk || undefined} aria-live="polite">
+              {totals.bulk
+                ? `✓ Бөөний үнэ: нэг бүр нь ${formatMNT(bulk.unitPrice)}`
+                : toBulk <= 2 && maxQty >= bulk.minQty
+                  ? `Дахин ${toBulk} ширхэг нэмбэл нэг бүр нь ${formatMNT(bulk.unitPrice)} болно`
+                  : `${bulk.minQty - 1} ширхэгээс дээш авбал нэг бүр нь ${formatMNT(bulk.unitPrice)}`}
+            </p>
+          )}
           {stock !== null && stock <= 20 && <p className={styles.stockNote}>Зөвхөн {stock} ширхэг үлдсэн</p>}
         </div>
         <Field
@@ -206,12 +219,20 @@ export function OrderForm({ stock }: { stock: number | null }) {
         {priced && (
           <div className={styles.summary}>
             <div>
-              <span>Ном × {totals.quantity}</span>
+              <span>
+                Ном: {totals.quantity} × {formatMNT(totals.unitPrice)}
+              </span>
               <span>{formatMNT(totals.books)}</span>
             </div>
+            {saved > 0 && (
+              <div className={styles.saving}>
+                <span>Бөөний хөнгөлөлтөөр хэмнэсэн</span>
+                <span>{formatMNT(saved)}</span>
+              </div>
+            )}
             <div>
               <span>Хүргэлт</span>
-              <span>{formatMNT(totals.delivery)}</span>
+              <span>{totals.delivery > 0 ? formatMNT(totals.delivery) : 'Үнэгүй'}</span>
             </div>
             <div>
               <span>Нийт дүн</span>
