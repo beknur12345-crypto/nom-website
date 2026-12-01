@@ -23,8 +23,7 @@ export function OrderSection({ stock }: { stock: number | null }) {
               <b>{tugrik(site.pricing.unitPrice)}</b>
             </p>
             <p className={styles.priceBulk}>
-              {site.pricing.bulk.minQty - 1} ширхэгээс дээш авбал нэг бүр нь{' '}
-              <b>{tugrik(site.pricing.bulk.unitPrice)}</b>
+              {site.pricing.bulk.minQty - 1} ширхэгээс дээш авбал <b>{tugrik(site.pricing.bulk.unitPrice)}</b>
             </p>
             {site.pricing.delivery === 0 && <p className={styles.priceFree}>Хүргэлт үнэгүй</p>}
           </div>

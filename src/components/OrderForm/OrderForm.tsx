@@ -119,10 +119,10 @@ export function OrderForm({ stock }: { stock: number | null }) {
           {priced && (
             <p className={styles.bulkNote} data-active={totals.bulk || undefined} aria-live="polite">
               {totals.bulk
-                ? `✓ Бөөний үнэ: нэг бүр нь ${formatMNT(bulk.unitPrice)}`
+                ? `✓ Бөөний үнэ: ${formatMNT(bulk.unitPrice)}`
                 : toBulk <= 2 && maxQty >= bulk.minQty
-                  ? `Дахин ${toBulk} ширхэг нэмбэл нэг бүр нь ${formatMNT(bulk.unitPrice)} болно`
-                  : `${bulk.minQty - 1} ширхэгээс дээш авбал нэг бүр нь ${formatMNT(bulk.unitPrice)}`}
+                  ? `Дахин ${toBulk} ширхэг нэмбэл ${formatMNT(bulk.unitPrice)} болно`
+                  : `${bulk.minQty - 1} ширхэгээс дээш авбал ${formatMNT(bulk.unitPrice)}`}
             </p>
           )}
           {stock !== null && stock <= 20 && <p className={styles.stockNote}>Зөвхөн {stock} ширхэг үлдсэн</p>}
