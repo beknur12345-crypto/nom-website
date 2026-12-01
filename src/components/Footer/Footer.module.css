@@ -21,6 +21,38 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+/* Developer credit: its own full-width line at the very bottom. */
+.credit {
+  flex-basis: 100%;
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid rgb(243 231 207 / 0.18);
+  font-size: 12px;
+  opacity: 0.8;
+}
+.dev {
+  display: inline;
+}
+.dev summary {
+  display: inline;
+  list-style: none;
+  cursor: pointer;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.dev summary::-webkit-details-marker {
+  display: none;
+}
+.dev a {
+  margin-left: 8px;
+  color: inherit;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.dev a::before {
+  content: '☎ ';
+}
 .logo {
   flex-basis: 100%;
   width: min(300px, 100%);

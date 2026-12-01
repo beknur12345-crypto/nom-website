@@ -21,6 +21,14 @@ export function Footer({ share = true }: { share?: boolean } = {}) {
         </a>
       </span>
       {share && <Share tone="light" />}
+      <div className={styles.credit}>
+        ©{site.year} Вэбсайт болон IT шийдлийг хөгжүүлэгч{' '}
+        {/* Tapping the name reveals the developer's phone number. */}
+        <details className={styles.dev}>
+          <summary>SmartMind</summary>
+          <a href="tel:+97686083232">8608 3232</a>
+        </details>
+      </div>
     </footer>
   );
 }
