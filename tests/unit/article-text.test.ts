@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatDay, parseBody, safeUrl, slugify, summary } from '@/lib/article-text';
+import { formatDay, parseBody, safeUrl, slugify, sourceLink, summary } from '@/lib/article-text';
 
 describe('slugify', () => {
   it('transliterates Mongolian Cyrillic into a readable URL', () => {
@@ -34,4 +34,14 @@ it('formats dates and rejects unsafe links', () => {
   expect(formatDay('2026-11-08')).toBe('2026 оны 11-р сарын 8');
   expect(safeUrl('javascript:alert(1)')).toBeNull();
   expect(safeUrl('https://news.mn/a')).toBe('https://news.mn/a');
+});
+
+it('accepts source links typed without https://', () => {
+  expect(sourceLink('www.ikon.mn/n/3abc')).toBe('https://www.ikon.mn/n/3abc');
+  expect(sourceLink(' facebook.com/page/posts/1 ')).toBe('https://facebook.com/page/posts/1');
+  expect(sourceLink('http://news.mn/a')).toBe('http://news.mn/a');
+  expect(sourceLink('https://news.mn/a')).toBe('https://news.mn/a');
+  expect(sourceLink('')).toBeNull();
+  expect(sourceLink('javascript:alert(1)')).toBeNull();
+  expect(sourceLink('сонин')).toBeNull();
 });

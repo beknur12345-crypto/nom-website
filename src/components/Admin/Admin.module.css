@@ -668,6 +668,19 @@
   gap: 12px 16px;
   align-items: center;
 }
+/* Why a save failed, right above the buttons the admin just pressed. */
+.saveError {
+  background: var(--card);
+  border-left: 6px solid var(--red);
+  padding: 12px 16px;
+  font-size: 15px;
+}
+.saveError ul {
+  margin: 6px 0 0;
+  padding-left: 20px;
+  color: var(--red);
+  font-weight: 600;
+}
 @media (min-width: 760px) {
   .editorRow {
     grid-template-columns: 220px 1fr;

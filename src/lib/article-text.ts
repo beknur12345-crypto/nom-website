@@ -101,3 +101,16 @@ export function safeUrl(url: string | null | undefined): string | null {
     return null;
   }
 }
+
+/**
+ * A source link as typed in the editor, made safe. Links copied without the
+ * scheme ("www.ikon.mn/n/3abc", "facebook.com/…") get "https://" added.
+ */
+export function sourceLink(input: string): string | null {
+  const raw = input.trim();
+  if (!raw) return null;
+  const withScheme = /^[a-z][a-z0-9+.-]*:/i.test(raw) ? raw : `https://${raw.replace(/^\/+/, '')}`;
+  const url = safeUrl(withScheme);
+  // A real link has a dot in the host name ("ikon.mn"), which rules out stray words.
+  return url && new URL(url).hostname.includes('.') ? url : null;
+}
