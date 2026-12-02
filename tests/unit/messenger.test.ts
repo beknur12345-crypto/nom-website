@@ -93,3 +93,13 @@ describe('isValidSignature', () => {
     expect(isValidSignature(body, 'sha256=zz', 'secret')).toBe(false);
   });
 });
+
+describe('payment reply', () => {
+  it('links to the website order form', () => {
+    const msg = first('payment');
+    expect(msg.kind).toBe('buttons');
+    expect(msg.text).toContain('/#order');
+    expect(msg.text.length).toBeLessThanOrEqual(640);
+    if (msg.kind === 'buttons') expect(msg.buttons[0]?.url).toMatch(/\/#order$/);
+  });
+});

@@ -294,8 +294,9 @@ export function replyFor(intent: Intent, ctx: ReplyContext = { stock: null }): O
     case 'payment':
       return [
         {
-          kind: 'text',
-          text: `💳 Төлбөрийг зөвхөн дансаар хүлээн авна.\n\n${depositLine()}\n\n${bankLines()}`,
+          kind: 'buttons',
+          text: `💳 Төлбөрийг зөвхөн дансаар хүлээн авна.\n\n${depositLine()}\n\n${bankLines()}\n\n🌐 Захиалга: ${orderUrl()}`,
+          buttons: [{ title: '🌐 Вэбсайт руу орох', url: orderUrl() }],
           quickReplies: menu,
         },
       ];
