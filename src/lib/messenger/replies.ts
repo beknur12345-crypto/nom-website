@@ -237,7 +237,7 @@ const orderUrl = () => `${site.url}/#order`;
 function priceLine(): string {
   const { unitPrice, bulk, delivery } = site.pricing;
   const lines = [`📘 Нэг ном: ${formatMNT(unitPrice)}`];
-  if (bulk) lines.push(`📚 ${bulk.minQty - 1}-аас дээш ном авбал нэг бүр нь ${formatMNT(bulk.unitPrice)}`);
+  if (bulk) lines.push(`📚 ${bulk.minQty - 1}-аас дээш ном авбал ${formatMNT(bulk.unitPrice)}`);
   lines.push(delivery === 0 ? '🚚 Хүргэлт үнэгүй' : `🚚 Хүргэлт: ${formatMNT(delivery)}`);
   return lines.join('\n');
 }
