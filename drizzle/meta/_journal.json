@@ -43,6 +43,13 @@
       "when": 1795181618041,
       "tag": "0005_visits",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796183402335,
+      "tag": "0006_messenger_handoffs",
+      "breakpoints": true
     }
   ]
 }

@@ -19,6 +19,12 @@ const schema = z.object({
   TELEGRAM_BOT_TOKEN: optional,
   // One or more chat ids, comma separated (e.g. the owner and an assistant).
   TELEGRAM_CHAT_ID: optional,
+  // Facebook Messenger bot for the book's Page (/api/messenger). Without these the webhook returns 404.
+  MESSENGER_PAGE_ACCESS_TOKEN: optional,
+  // App secret from the Meta app's Basic settings: proves webhook calls really come from Facebook.
+  MESSENGER_APP_SECRET: optional,
+  // Any string you choose; type the same one into the webhook form in the Meta app.
+  MESSENGER_VERIFY_TOKEN: optional,
 });
 
 /** Server-only environment. Every value is optional so the site runs in test mode without secrets. */

@@ -112,3 +112,15 @@ export const rateEvents = pgTable(
   },
   (t) => [index('rate_events_kind_at_idx').on(t.kind, t.at)],
 );
+
+/**
+ * Messenger conversations a person asked to hand to a human. While
+ * `pausedUntil` is in the future the bot stays silent for that person, so the
+ * owner can reply from the Page inbox without the bot talking over them.
+ * `psid` is the page-scoped id Messenger gives each person; no name is stored.
+ */
+export const messengerHandoffs = pgTable('messenger_handoffs', {
+  psid: text('psid').primaryKey(),
+  pausedUntil: timestamp('paused_until', { withTimezone: true }).notNull(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
+});

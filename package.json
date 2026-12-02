@@ -20,7 +20,8 @@
     "test:e2e": "playwright test",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
-    "db:studio": "drizzle-kit studio"
+    "db:studio": "drizzle-kit studio",
+    "messenger:setup": "node --env-file-if-exists=.env.local scripts/messenger-setup.mjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.1",
